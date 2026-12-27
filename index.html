@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Zen customer support</title>
-<meta name="claude:search" content="Marketing landing page for Zen, customer support software for small teams. Visitors can try a sample support overview filtered by channel, read about features, compare plans and leave an email to book a demo. Warm off-white page, black text, one cyan accent and a small hooded line-art mascot. SaaS homepage, help desk website.">
+<meta name="claude:search" content="Marketing landing page for Zen, customer support software for small teams. Visitors can try a sample support overview filtered by channel, read about features and leave an email to book a demo. Warm off-white page, black text, one cyan accent and a small hooded line-art mascot. SaaS homepage, help desk website.">
 <meta name="description" content="Zen is customer support for small teams. See who is waiting, who is on it and what to answer next.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17.6 5.2A9 9 0 1 0 21 12.6' fill='none' stroke='%230c0a09' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -55,8 +55,8 @@
           <a href="#people">Conversations<small>One question, start to finish</small></a>
         </div>
       </details>
-      <a href="#pricing">Pricing</a>
-      <a class="faces" href="#customers" aria-label="Customers">
+      <a href="#pricing" hidden>Pricing</a>
+      <a class="faces" hidden href="#customers" aria-label="Customers">
         <svg viewBox="0 0 96 28" aria-hidden="true" id="faces"></svg>
       </a>
       <a href="#about">About us</a>
@@ -85,14 +85,14 @@
       <a class="btn primary" data-cta href="#start">Book a demo</a>
       <a class="btn" href="#demo">See the overview</a>
     </div>
-    <div class="logos" aria-label="Sample customer logos">
+    <div class="logos" hidden aria-label="Sample customer logos">
       <span><svg viewBox="0 0 20 20"><path d="M10 2 18 17H2Z"/></svg>Northfold</span>
       <span><svg viewBox="0 0 20 20"><circle cx="7" cy="10" r="5"/><circle cx="13" cy="10" r="5"/></svg>pairwell</span>
       <span class="b"><svg viewBox="0 0 20 20"><path d="M3 15V5l7 7 7-7v10"/></svg>MARLOW</span>
       <span><svg viewBox="0 0 20 20"><path d="M2 12c3-6 5-6 8 0s5 6 8 0"/></svg>Tidewater</span>
       <span class="b"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="4"/><path d="M3 10h14"/></svg>Halfstep</span>
     </div>
-    <p class="trust"><span class="stars" aria-hidden="true">★★★★★</span> Your G2 rating goes here <i>Sample logos above</i></p>
+    <p class="trust" hidden><span class="stars" aria-hidden="true">★★★★★</span> Your G2 rating goes here <i>Sample logos above</i></p>
   </div>
 
   <div class="stage" id="demo">
@@ -131,8 +131,9 @@
   </div>
 </section>
 
-<!-- PLACEHOLDERS: replace all four with real customer quotes before launch -->
-<section id="customers">
+<!-- HIDDEN UNTIL REAL: the logos and rating in the hero, this section, #pricing, and the menu and footer links to them.
+     Put in the real content, then delete the word "hidden" from each. -->
+<section id="customers" hidden>
   <div class="wrap">
     <h2>In our customers' <mark>own words</mark></h2>
     <p class="note">Placeholder quotes. Swap in your customers' own words before launch.</p>
@@ -215,7 +216,7 @@
   </div>
 </section>
 
-<section id="pricing">
+<section id="pricing" hidden>
   <div class="wrap">
     <div class="split-head">
       <div>
@@ -298,7 +299,7 @@
     </div>
     <div class="links">
       <b>Company</b>
-      <a href="#about">About us</a><a href="#pricing">Pricing</a><a href="#call">Your demo</a><a href="#faq">Questions</a>
+      <a href="#about">About us</a><a href="#pricing" hidden>Pricing</a><a href="#call">Your demo</a><a href="#faq">Questions</a>
     </div>
     <form class="mail" data-form="news" novalidate>
       <label for="news-email">Product news, once a month</label>
