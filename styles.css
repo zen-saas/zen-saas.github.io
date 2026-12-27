@@ -70,6 +70,7 @@ summary svg{width:12px;height:12px}
 /* Hero */
 .hero{padding-top:80px}
 .hero .row{margin-top:24px}
+.stagenote{margin-top:16px}
 .logos{display:flex;flex-wrap:wrap;gap:16px 32px;margin-top:48px;color:var(--gray)}
 .logos span{display:inline-flex;align-items:center;gap:8px;font:500 16px/1 var(--display);letter-spacing:-.01em}
 .logos .b{font-size:14px;letter-spacing:.04em}
@@ -113,11 +114,16 @@ summary svg{width:12px;height:12px}
 .kpis small{font-size:12px}
 .chart{display:block;width:100%;height:200px;margin-top:16px;touch-action:pan-y}
 svg text{font:400 12px var(--text);fill:var(--gray)}
-.lists{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+.lists{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
 .lists b{display:block;margin-bottom:4px}
 .bar-row{position:relative;display:flex;justify-content:space-between;gap:8px;padding:3px 8px;margin-top:4px;color:var(--ink);font-size:13px}
 .bar-row::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:#f0eeec;border-radius:4px}
 .bar-row span{position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.queue{list-style:none;margin:12px 0 0;padding:0}
+.queue li{display:grid;grid-template-columns:160px 1fr 200px 64px;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--border)}
+.queue i{display:block;height:8px;width:var(--w);border-radius:9999px;background:var(--muted)}
+.queue li:first-child i{background:var(--ink)}
+.queue span:last-child{text-align:right;color:var(--ink);white-space:nowrap}
 .who>div{flex:1}
 .who span{display:block;font-size:13px}
 .av{flex:none;display:grid!important;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--border);color:var(--ink);font-size:12px!important;font-weight:500}
@@ -243,6 +249,11 @@ footer{border-top:1px solid var(--border);padding-block:48px 32px}
   .kpis div:nth-child(3){border:0;padding:0}
   .lists{grid-template-columns:1fr;gap:20px}
   .tabs{gap:6px}
+  .queue li{grid-template-columns:1fr auto;gap:0 12px;padding:9px 0}
+  .queue i{display:none}
+  .queue b{grid-column:1}
+  .queue li span:nth-of-type(1){grid-column:1;grid-row:2;font-size:13px}
+  .queue li span:last-child{grid-column:2;grid-row:1}
   .tabs button{padding:10px 12px}
   .quotes{grid-template-columns:1fr;gap:48px}
   .side{width:124px;top:-90px;right:12px}

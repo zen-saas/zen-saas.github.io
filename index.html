@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Zen customer support</title>
-<meta name="claude:search" content="Marketing landing page for Zen, customer support software for small teams. Visitors can try a sample support overview filtered by channel, read about features and leave an email to book a demo. Warm off-white page, black text, one cyan accent and a small hooded line-art mascot. SaaS homepage, help desk website.">
-<meta name="description" content="Zen is customer support for small teams. See who is waiting, who is on it and what to answer next.">
+<meta name="claude:search" content="Marketing landing page for Zen, email support software for small teams that is still being built. Visitors can try a sample support overview, see who has waited longest, read about the product and leave an email to book a demo. Warm off-white page, black text, one cyan accent and a small hooded line-art mascot. SaaS homepage, help desk website.">
+<meta name="description" content="We're building Zen, email support for small teams. See who has waited longest and answer them first.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17.6 5.2A9 9 0 1 0 21 12.6' fill='none' stroke='%230c0a09' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
@@ -51,8 +51,8 @@
         <summary>Platform <svg><use href="#caret"/></svg></summary>
         <div>
           <a href="#demo">Overview<small>Your support at a glance</small></a>
-          <a href="#platform">Teamwork<small>Who's waiting, who's on it</small></a>
-          <a href="#people">Conversations<small>One question, start to finish</small></a>
+          <a href="#platform">Longest waits<small>Who to answer next</small></a>
+          <a href="#people">One email<small>From arrival to solved</small></a>
         </div>
       </details>
       <a href="#pricing" hidden>Pricing</a>
@@ -69,7 +69,7 @@
       </details>
     </nav>
     <div class="acts">
-      <a class="signin" href="#" data-unlinked="Sign in">Sign in</a>
+      <a class="signin" hidden href="#" data-unlinked="Sign in">Sign in</a>
       <a class="btn" id="nav-cta" href="#start">Book a demo</a>
     </div>
   </div>
@@ -80,11 +80,12 @@
 <section class="hero">
   <div class="wrap">
     <h1>Customer support that keeps<br class="wide"> small teams <mark>calm &amp; clear</mark></h1>
-    <p class="lead">Zen puts every customer question in one place, so your team can see who's waiting, who's on it and what to answer next.</p>
+    <p class="lead">We're building Zen for teams that answer customers by email. See who has waited longest, reply to them first and know how the day is going.</p>
     <div class="row">
       <a class="btn primary" data-cta href="#start">Book a demo</a>
       <a class="btn" href="#demo">See the overview</a>
     </div>
+    <p class="note stagenote">Zen is still being built. Book a demo for an early look.</p>
     <div class="logos" hidden aria-label="Sample customer logos">
       <span><svg viewBox="0 0 20 20"><path d="M10 2 18 17H2Z"/></svg>Northfold</span>
       <span><svg viewBox="0 0 20 20"><circle cx="7" cy="10" r="5"/><circle cx="13" cy="10" r="5"/></svg>pairwell</span>
@@ -113,20 +114,20 @@
                 <button type="button" data-days="30" aria-pressed="true">30 days</button>
               </span>
             </div>
-            <div class="view" id="view" role="tabpanel" aria-labelledby="tab-all" tabindex="0"></div>
+            <div class="view" id="view" role="tabpanel" aria-labelledby="tab-new" tabindex="0"></div>
           </div>
         </div>
         <svg class="mascot hands" viewBox="0 0 120 26" aria-hidden="true">
           <path d="M4 14C4 6 9 3 15 3s11 3 11 11-4 9-11 9S4 22 4 14ZM11 23v-7M18 23v-7M94 14c0-8 5-11 11-11s11 3 11 11-4 9-11 9-11-1-11-9ZM101 23v-7M108 23v-7" fill="#fff"/>
         </svg>
       </div>
-      <div class="tabs" role="tablist" aria-label="Filter the overview by channel" id="tabs">
-        <button role="tab" id="tab-all" data-channel="all" aria-controls="view" aria-selected="true">All</button>
-        <button role="tab" id="tab-email" data-channel="email" aria-controls="view" aria-selected="false" tabindex="-1">Email</button>
-        <button role="tab" id="tab-chat" data-channel="chat" aria-controls="view" aria-selected="false" tabindex="-1">Live chat</button>
-        <button role="tab" id="tab-form" data-channel="form" aria-controls="view" aria-selected="false" tabindex="-1">Form</button>
+      <div class="tabs" role="tablist" aria-label="Choose what the overview shows" id="tabs">
+        <button role="tab" id="tab-new" data-view="new" aria-controls="view" aria-selected="true">New</button>
+        <button role="tab" id="tab-reply" data-view="reply" aria-controls="view" aria-selected="false" tabindex="-1">First reply</button>
+        <button role="tab" id="tab-solved" data-view="solved" aria-controls="view" aria-selected="false" tabindex="-1">Solved</button>
+        <button role="tab" id="tab-waits" data-view="waits" aria-controls="view" aria-selected="false" tabindex="-1">Waiting</button>
       </div>
-      <p class="note mid">Sample data. Pick a channel to filter the overview.</p>
+      <p class="note mid">An early look at the overview, with sample data.</p>
     </div>
   </div>
 </section>
@@ -143,42 +144,38 @@
 
 <section id="platform">
   <div class="wrap">
-    <h2>Everyone knows <mark>who's on it</mark></h2>
-    <p class="lead">Small teams don't need a ticket maze. They need to see what's waiting, who has picked it up and where help is short today.</p>
+    <h2>Know who to <mark>answer next</mark></h2>
+    <p class="lead">A shared inbox shows you the newest email. Zen shows you the person who has waited longest, and an overview of how support is going.</p>
     <div class="cards">
       <article class="card wide">
         <h3>See who has waited longest</h3>
-        <p>The next person to help is always at the top, whichever channel they wrote from.</p>
+        <p>The next person to help is always at the top, so nobody gets buried under newer emails.</p>
         <div class="sources" id="waiting"></div>
       </article>
       <article class="card">
-        <h3>A Monday note in plain words</h3>
-        <p>Last week's support in three sentences, sent to the whole team.</p>
-        <div class="letter">
-          <b>Your week in support</b>
-          <p>First replies went out 12 minutes sooner than the week before.</p>
-          <p>Refund questions doubled after Tuesday's email.</p>
-          <p>Worth a look: nine people asked how to change their plan.</p>
-        </div>
+        <h3>How soon you reply</h3>
+        <p>First reply time by day, so a slow Monday is easy to spot.</p>
+        <div class="goals" id="reply"></div>
       </article>
       <article class="card">
-        <h3>Share the load fairly</h3>
-        <p>Spot who has too much on their plate before they have to say so.</p>
-        <div class="goals" id="load"></div>
+        <h3>What people ask about</h3>
+        <p>The most common topics, so you know what's behind a busy day.</p>
+        <div class="goals" id="topics"></div>
       </article>
       <article class="card wide">
-        <h3>Compare any two weeks</h3>
-        <p>Published a help article on Wednesday? Lay this week over the last one and see if fewer people had to ask.</p>
-        <svg class="compare" id="compare" role="img" aria-label="Line chart comparing daily questions this week with last week. This week drops below last week after an article is published on Wednesday."></svg>
+        <h3>New and solved, side by side</h3>
+        <p>See whether you're keeping up. When solved is above new, the pile is getting smaller.</p>
+        <svg class="compare" id="compare" role="img" aria-label="Line chart of new and solved questions over one week. Solved starts below new on Monday and is above it from Wednesday to Friday."></svg>
       </article>
     </div>
+    <p class="note">Sample data.</p>
   </div>
 </section>
 
 <section id="people">
   <div class="wrap">
-    <h2>Follow one question from<br class="wide"> first hello <mark>to solved</mark></h2>
-    <p class="lead">Open a conversation and read it from top to bottom. The messages, the handovers and the private notes are all in one thread.</p>
+    <h2>Follow one email from<br class="wide"> first hello <mark>to solved</mark></h2>
+    <p class="lead">This is how we want an ordinary question to go. It comes in, it's never forgotten, and it counts once it's solved.</p>
     <div class="story-box">
       <svg class="mascot side" viewBox="0 0 160 150" aria-hidden="true">
         <use href="#hood"/>
@@ -197,7 +194,7 @@
   <div class="wrap split">
     <div>
       <h2>A demo about <mark>your team</mark></h2>
-      <p class="lead">No slide deck. Bring a few real questions from your customers and we'll work through them together in Zen.</p>
+      <p class="lead">Zen is still being built, so you'll see it as it is today. Bring a few real customer emails and tell us what would help you answer them.</p>
       <ul class="ticks">
         <li>Bring anyone who answers customers</li>
         <li>Ask us anything as we go</li>
@@ -207,10 +204,10 @@
     <div class="agenda">
       <h3>What we'll go through</h3>
       <ol>
-        <li>How you handle support today</li>
-        <li>The overview, using questions like yours</li>
-        <li>What setting up would involve</li>
-        <li>The price for a team your size</li>
+        <li>How you handle support email today</li>
+        <li>An early look at the overview</li>
+        <li>What's still being built</li>
+        <li>What your team would need from it</li>
       </ol>
     </div>
   </div>
@@ -237,7 +234,7 @@
     <div>
       <h2>We think software should be <mark>quieter</mark></h2>
       <p>Support tools tend to grow until they need support themselves. There are rules to maintain, queues to sort and reports nobody asked for, while a customer is still waiting for an answer.</p>
-      <p>Zen is made for the small team that wants to open one page, see who needs help and get on with it. So we leave things out on purpose. If a feature doesn't help you answer someone, it isn't there.</p>
+      <p>We're building Zen for the small team that wants to open one page, see who needs help and get on with it. So we leave things out on purpose. If a feature doesn't help you answer someone, it isn't there.</p>
       <p>The best part of support is the person on the other end. We'd like you to have more time for them.</p>
     </div>
     <svg class="mascot sit" viewBox="0 0 330 262" aria-hidden="true">
@@ -256,10 +253,11 @@
   <div class="wrap split">
     <h2>Questions, <mark>answered</mark></h2>
     <div class="faq">
-      <details open><summary>What happens in the demo?</summary><p>We look at how you handle support now, show you Zen with questions like yours and answer whatever comes up. A few real customer questions are all you need to bring.</p></details>
-      <details><summary>Is Zen right for a team our size?</summary><p>Zen is built for small teams, including ones where support is only part of someone's job. If you've outgrown a shared inbox, it's a good time to talk.</p></details>
+      <details open><summary>Is Zen ready to use?</summary><p>Not yet. We're still building it. A demo is the best way to see where it is today and tell us what you need.</p></details>
+      <details><summary>What will Zen do?</summary><p>It gathers your support email, shows who has waited longest and gives you an overview of new questions, first reply time, solved questions and common topics.</p></details>
+      <details><summary>Does it work with chat or social media?</summary><p>No. Zen is for support by email.</p></details>
+      <details><summary>What happens in the demo?</summary><p>We look at how you handle support now, show you what we have so far and listen to what would help. A few real customer emails are all you need to bring.</p></details>
       <details><summary>Who should join the call?</summary><p>Whoever answers customers most often. They'll have the best questions.</p></details>
-      <details><summary>Do we have to decide on the call?</summary><p>No. Take what you've seen back to your team and come back to us when you're ready.</p></details>
     </div>
   </div>
 </section>
@@ -275,7 +273,7 @@
       <path d="M92 192c0-6 4-9 9-9v17c-6 0-9-3-9-8ZM148 192c0-6-4-9-9-9v17c6 0 9-3 9-8Z" fill="#fff"/>
     </svg>
     <h2>See Zen with <mark>your team</mark></h2>
-    <p class="lead">Leave your email and we'll find a time for a demo.</p>
+    <p class="lead">Leave your email and we'll find a time to show you what we're building.</p>
     <form class="mail" data-form="demo" novalidate>
       <label class="sr" for="demo-email">Work email</label>
       <input id="demo-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
@@ -291,11 +289,11 @@
   <div class="wrap foot">
     <div>
       <a class="logo" href="#top"><svg><use href="#zen-mark"/></svg>Zen</a>
-      <p>Customer support for small teams.</p>
+      <p>Email support for small teams. Still being built.</p>
     </div>
     <div class="links">
       <b>Platform</b>
-      <a href="#demo">Overview</a><a href="#platform">Teamwork</a><a href="#people">Conversations</a><a href="#start">Book a demo</a>
+      <a href="#demo">Overview</a><a href="#platform">Longest waits</a><a href="#people">One email</a><a href="#start">Book a demo</a>
     </div>
     <div class="links">
       <b>Company</b>
@@ -312,6 +310,6 @@
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="script.js"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>
